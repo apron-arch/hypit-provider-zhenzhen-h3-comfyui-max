@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tgz
+.npm-cache/
+.hypit/
+*.log
+.DS_Store

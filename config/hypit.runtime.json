@@ -1,0 +1,30 @@
+{
+  "format": "hypit.runtime-local@1",
+  "dataRoot": ".hypit/runtimes/local",
+  "credentials": {
+    "local": {
+      "use": "@hypit/credential-store-local"
+    }
+  },
+  "endpoints": {
+    "media.local": {
+      "use": "@hypit/media-local"
+    },
+    "html.local": {
+      "use": "@hypit/provider-html-local"
+    },
+    "seedance.h3-comfyui-max": {
+      "use": "provider-seedance-h3",
+      "config": {
+        "baseUrl": "https://api.seedance.nz",
+        "model": "minimax-h3-comfyui-max",
+        "apiKey": {
+          "store": "local",
+          "key": "seedance.apiKey"
+        },
+        "concurrency": 1,
+        "pollIntervalMs": 5000
+      }
+    }
+  }
+}
