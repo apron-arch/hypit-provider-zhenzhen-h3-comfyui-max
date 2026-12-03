@@ -5,3 +5,4 @@ dist/
 .hypit/
 *.log
 .DS_Store
+*.key

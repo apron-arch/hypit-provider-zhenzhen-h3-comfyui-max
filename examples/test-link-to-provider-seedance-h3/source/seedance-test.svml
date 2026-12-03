@@ -1,0 +1,17 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+  <import as="text" from="@hypit/text@1"/>
+  <import as="seedance" from="@hypit/seedance@1"/>
+
+  <text:Value id="video-prompt">
+    A cute orange cat walking in a Japanese cherry blossom garden,
+    cinematic lighting, realistic fur, smooth camera movement.
+  </text:Value>
+
+  <seedance:TextVideo
+    id="test-video"
+    model="mini"
+    prompt={video-prompt}
+    duration="5"
+  />
+</svml>
