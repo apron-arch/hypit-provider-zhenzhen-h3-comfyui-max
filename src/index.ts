@@ -17,6 +17,7 @@ export {
   MIN_SECONDS,
   RATIOS,
   RESOLUTIONS,
+  referenceExtension,
   validateReferenceMedia,
 } from "./translate.js";
 export type { SeedanceTaskState } from "./translate.js";

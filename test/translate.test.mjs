@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   MAX_IMAGE_BYTES,
   parseTask,
+  referenceExtension,
   referenceMediaType,
   toSeedancePayload,
   validateReferenceMedia,
@@ -85,6 +86,12 @@ test("validates reference file signatures and size limits", () => {
   const oversizedPng = new Uint8Array(MAX_IMAGE_BYTES + 1);
   oversizedPng.set(png);
   assert.throws(() => validateReferenceMedia(oversizedPng), /at most/);
+  assert.equal(referenceExtension("image/png"), "png");
+  assert.equal(referenceExtension("image/jpeg"), "jpg");
+  assert.equal(referenceExtension("image/webp"), "webp");
+  assert.equal(referenceExtension("audio/mpeg"), "mp3");
+  assert.equal(referenceExtension("audio/wav"), "wav");
+  assert.throws(() => referenceExtension("text/plain"), /no upload extension/);
 });
 
 test("parses successful, pending and failed task responses", () => {

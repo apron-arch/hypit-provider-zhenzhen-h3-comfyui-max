@@ -107,6 +107,7 @@ test("uploads validated references, polls, and collects without leaking the API 
       uploadCount += 1;
       const file = init.body.get("file");
       assert.equal(file.type, uploadCount === 1 ? "image/png" : "audio/wav");
+      assert.equal(file.name, uploadCount === 1 ? "reference.png" : "reference.wav");
       return jsonResponse({ url: `https://cdn.example.com/ref-${uploadCount}` });
     }
     if (init.method === "POST") return jsonResponse({ data: { task_id: "task_2" } });

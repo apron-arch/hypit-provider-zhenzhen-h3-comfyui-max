@@ -1,6 +1,6 @@
 export const DEFAULT_MODEL = "minimax-h3-comfyui-max";
 export const DEFAULT_BASE_URL = "https://api.seedance.nz";
-export const USER_AGENT = "hypit-provider-seedance-h3/0.2.1";
+export const USER_AGENT = "hypit-provider-zhenzhen-h3-comfyui-max/0.2.2";
 
 // Hypit authors in 480p/720p; H3 ComfyUI Max accepts 480p/608p/768p/896p/1088p/1280p/1440p.
 export const RESOLUTIONS: Readonly<Record<string, string>> = Object.freeze({
@@ -63,7 +63,7 @@ function startsWith(bytes: Uint8Array, signature: readonly number[], offset = 0)
   return signature.every((value, index) => bytes[offset + index] === value);
 }
 
-/** Validate by file signature because Seedance identifies format from content, not extension. */
+/** Validate by file signature; the upload part still needs a matching filename extension. */
 export function referenceMediaType(bytes: Uint8Array): "image/png" | "image/jpeg" | "image/webp" | "audio/mpeg" | "audio/wav" {
   if (startsWith(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return "image/png";
   if (startsWith(bytes, [0xff, 0xd8, 0xff])) return "image/jpeg";
@@ -71,6 +71,17 @@ export function referenceMediaType(bytes: Uint8Array): "image/png" | "image/jpeg
   if (startsWith(bytes, [0x49, 0x44, 0x33]) || (bytes[0] === 0xff && ((bytes[1] ?? 0) & 0xe0) === 0xe0)) return "audio/mpeg";
   if (startsWith(bytes, [0x52, 0x49, 0x46, 0x46]) && startsWith(bytes, [0x57, 0x41, 0x56, 0x45], 8)) return "audio/wav";
   throw new Error("H3 ComfyUI Max references must be PNG, JPEG, WebP, MP3 or WAV");
+}
+
+export function referenceExtension(mediaType: string): string {
+  switch (mediaType) {
+    case "image/png": return "png";
+    case "image/jpeg": return "jpg";
+    case "image/webp": return "webp";
+    case "audio/mpeg": return "mp3";
+    case "audio/wav": return "wav";
+    default: throw new Error(`H3 ComfyUI Max has no upload extension for ${mediaType}`);
+  }
 }
 
 export function validateReferenceMedia(bytes: Uint8Array): { mediaType: ReturnType<typeof referenceMediaType>; size: number } {

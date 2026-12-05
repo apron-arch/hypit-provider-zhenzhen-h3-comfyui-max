@@ -14,7 +14,7 @@
       "use": "@hypit/provider-html-local"
     },
     "seedance.h3-comfyui-max": {
-      "use": "provider-seedance-h3",
+      "use": "hypit-provider-zhenzhen-h3-comfyui-max",
       "config": {
         "baseUrl": "https://api.seedance.nz",
         "model": "minimax-h3-comfyui-max",

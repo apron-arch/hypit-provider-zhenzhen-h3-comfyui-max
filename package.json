@@ -1,6 +1,6 @@
 {
-  "name": "provider-seedance-h3",
-  "version": "0.2.1",
+  "name": "hypit-provider-zhenzhen-h3-comfyui-max",
+  "version": "0.2.2",
   "description": "Reusable Hypit endpoint provider for Seedance MiniMax H3 ComfyUI Max video generation",
   "type": "module",
   "main": "./dist/index.js",

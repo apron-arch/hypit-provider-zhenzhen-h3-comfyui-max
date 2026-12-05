@@ -1,5 +1,5 @@
 {
-  "name": "test-link-to-provider-seedance-h3",
+  "name": "test-link-to-hypit-provider-zhenzhen-h3-comfyui-max",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -8,6 +8,6 @@
   },
   "dependencies": {
     "@hypit/runtime-local": "^0.1.1",
-    "provider-seedance-h3": "file:../.."
+    "hypit-provider-zhenzhen-h3-comfyui-max": "file:../.."
   }
 }

@@ -8,12 +8,12 @@ import type { GenerationRequest, GenerationWireMapping } from "@hypit/generation
 import {
   DEFAULT_BASE_URL, DEFAULT_MODEL, MAX_AUDIO, MAX_AUDIO_TOTAL_BYTES, MAX_IMAGES, MAX_IMAGE_TOTAL_BYTES,
   MAX_SECONDS, MIN_SECONDS, RATIOS, RESOLUTIONS, USER_AGENT,
-  address, object, parseTask, publicFailure, publicMediaAddress, secretOf, taskId, toSeedancePayload, validateReferenceMedia,
+  address, object, parseTask, publicFailure, publicMediaAddress, referenceExtension, secretOf, taskId, toSeedancePayload, validateReferenceMedia,
 } from "./translate.js";
 
 export { DEFAULT_MODEL, parseTask, toSeedancePayload } from "./translate.js";
 
-export const providerModule = { name: "provider-seedance-h3", version: "1" } as const;
+export const providerModule = { name: "hypit-provider-zhenzhen-h3-comfyui-max", version: "1" } as const;
 
 // Hypit's Seedance author module exposes four fixed invocation slots. This Provider
 // publishes the requested service model through the `seedance-2-mini` slot so SVML
@@ -138,14 +138,18 @@ export function createSeedanceH3Provider(options: {
 
   async function upload(secret: string, bytes: Uint8Array, mediaType: string): Promise<string> {
     const form = new FormData();
-    form.set("file", new Blob([new Uint8Array(bytes)], { type: mediaType }), "reference");
+    form.set("file", new Blob([new Uint8Array(bytes)], { type: mediaType }), `reference.${referenceExtension(mediaType)}`);
     const response = await fetcher(`${base}/v1/files/upload`, {
       method: "POST",
       headers: { "user-agent": USER_AGENT, authorization: `Bearer ${secret}` },
       body: form,
       signal: AbortSignal.timeout(120_000),
     });
-    if (!response.ok) throw new Error(`Seedance POST /v1/files/upload returned HTTP ${response.status}`);
+    if (!response.ok) {
+      let detail = "";
+      try { detail = (await response.text()).slice(0, 500).replace(/https?:\/\/\S+/giu, "[redacted-url]"); } catch { /* Keep HTTP status. */ }
+      throw new Error(`Seedance POST /v1/files/upload returned HTTP ${response.status}${detail === "" ? "" : `; ${detail}`}`);
+    }
     const result = object(await response.json());
     const url = result.url;
     if (typeof url !== "string" || url.length === 0) throw new Error("Seedance upload returned no URL");
